@@ -144,3 +144,31 @@ bspguy can't help with any of this yet, but the plan is to add commands to:
 - Delete, merge, or replace BSP models.
 - Export a BSP model to MDL so you can use it as a point entity.
 - Merge adjacent faces to make use of the new face subdivision limit (this one might be impossible, not sure).
+
+## Ripenting
+By default, the input maps are assumed to be part of a series. Level changes and other things are updated so that the merged maps can be played one after another. These changes include:
+- Add a custom keyvalue to each entity (`$s_bspguy_map_source`) to indicate which map it came from.
+- Rename any entities that have the same name as an entity in a separate map.
+- Replace trigger_auto with trigger_relay
+- Replace monster_* with squadmaker to prevent too many monsters being active at once.
+  - will break certain monsters that have special keyvalues (apache, osprey, etc.)
+- Disable spawn points in all but the first map.
+- Replace trigger_changelevel with a trigger_relay and/or trigger_once
+  - deletes spawn points and monsters in the current map
+    - 6 trigger_conditions check if the origin of each entity is inside bounding box of the map section. You might think the `$s_bspguy_map_source` key could have been used here, but that doesn't transfer to squadmaker monsters.
+  - triggers new spawn points and respawns all players
+
+You'll almost surely need to do more ripenting before the maps work properly. For example, echoes has some spawn logic that relies on entities being in a specific position in the map. That doesn't work after the entire map is moved to a different position. So, you teleport to the void in some of those maps.
+
+To quickly test map transitions, trigger the level change entities directly in console:  
+`sv_cheats 1; trigger bspguy_setup_<mapname>`  
+The "bspguy_setup_" entities are triggered when the level transition is reached. Edit delays or add anything else you want there.
+
+Special entities/targets found in the setup entities:
+- `bspguy_npcs_<nextmap>` = trigger squadmakers in the next map
+- `bspguy_spawns_<nextmap>` = enable spawn points in the next map
+- `bspguy_autos_<nextmap>` = trigger whatever used to be a trigger_auto in the next map
+- `bspguy_respawn_everyone` = does just that
+- `bspguy_clean_<thismap>` = deletes spawns and monster_* entities in the map being transitioned from.
+
+If this is too confusing and you'd rather do things your own way, then add the `-noripent` option when merging the maps. Then, only entity origins and model numbers will be changed.
