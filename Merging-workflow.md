@@ -1,3 +1,15 @@
+# Contents
+- [First step](#first-step)  
+- [Clipnodes Reduction](#clipnodes-reduction)  
+  - [Delete Hull 2](#delete-hull-2)
+  - [Unused Model Hulls](#unused-model-hulls)
+- [Other limits](#other-limits)  
+- [Ripenting](#ripenting)  
+  - [Testing](#testing)
+  - [Special Targets](#special-targets)
+
+# First step
+
 Let's say you want to merge echoes14.bsp and echoes14b.bsp together. First, try merging without any special options.  
 
 `bspguy merge test.bsp -maps "echoes14, echoes14b"`
@@ -23,9 +35,11 @@ lightdata          2.6 / 48.0  MB     5.4%
 visdata            2.7 / 8.0   MB    34.0%
 entities          1760 / 8192        21.5%
 ```
-In this case, there were too many clipnodes in each map for them to fit in the result file. It _almost_ worked though, and you have some options for reducing clipnodes. 
+In this case, there were too many clipnodes in each map and they don't fit in the result file. They _almost_ fit though. Read below to see what can be done about this.
 
-## Clipnodes reduction
+# Clipnodes reduction
+
+## Delete Hull 2
 The easiest way to reduce clipnodes is to try adding the `-nohull2` option while merging.  
 
 `bspguy merge test.bsp -maps "echoes14, echoes14b" -nohull2`  
@@ -50,7 +64,10 @@ bspguy merge test.bsp -maps "echoes14_nohull2, echoes14b"
 clipnodes        28473 / 32767       86.9%
 ...
 ```
-Now let's now say that _both_ maps have large monsters. At this point, you need to start selectively removing clipnodes from specific models in the map. The `info` command will tell you which models are worth considering.  
+Now let's say that _both_ maps have large monsters. Read the next section to see how to deal with that.
+
+## Unused Model Hulls
+If you can't delete all of hull 2 (or if that's not enough) then you need to start selectively removing clipnodes from specific models in the map. The `info` command will tell you which models are worth considering.  
 `bspguy info echoes14 -limit clipnodes`  
 ```
        Classname                  Targetname          Model  Clipnodes   Usage
@@ -134,7 +151,7 @@ Much better.
 
 That's all bspguy can help with for now. In the future I want to add commands for simplifying the clipnodes for a model, instead of deleting them entirely.  Sometimes you'll see a model that has tons of clipnodes, but only really needs a bounding box to work properly. In those cases you might be able to use a point entity for collision, but that can be a lot of work if the entity is movable.
 
-## Other limits
+# Other limits
 
 Other limits you are likely to hit are `nodes`, `vertexes`, and `marksurfaces`. These all have the same culprit - too many polygons and/or complicated structures in the map. The only way to reduce these is to outright delete BSP models.  
 
@@ -145,7 +162,7 @@ bspguy can't help with any of this yet, but the plan is to add commands to:
 - Export a BSP model to MDL so you can use it as a point entity.
 - Merge adjacent faces to make use of the new face subdivision limit (this one might be impossible, not sure).
 
-## Ripenting
+# Ripenting
 By default, the input maps are assumed to be part of a series. Level changes and other things are updated so that the merged maps can be played one after another. These changes include:
 - Add a custom keyvalue to each entity (`$s_bspguy_map_source`) to indicate which map it came from.
 - Rename any entities that have the same name as an entity in a separate map.
@@ -160,8 +177,11 @@ By default, the input maps are assumed to be part of a series. Level changes and
 
 You'll almost surely need to do more ripenting before the maps work properly. For example, echoes has some spawn logic that relies on entities being in a specific position in the map. That doesn't work after the entire map is moved to a different position. So, you teleport to the void in some of those maps.
 
+## Testing
 To quickly test map transitions, trigger the level change entities directly in console:  
 `sv_cheats 1; trigger bspguy_setup_<mapname>`  
+
+## Special targets
 The "bspguy_setup_" entities are triggered when the level transition is reached. Edit delays or add anything else you want there.
 
 Special entities/targets found in the setup entities:
@@ -171,4 +191,4 @@ Special entities/targets found in the setup entities:
 - `bspguy_respawn_everyone` = does just that
 - `bspguy_clean_<thismap>` = deletes spawns and monster_* entities in the map being transitioned from.
 
-If this is too confusing and you'd rather do things your own way, then add the `-noripent` option when merging the maps. Then, only entity origins and model numbers will be changed.
+If this is too confusing or you'd rather do things your own way, then add the `-noripent` option when merging the maps. Then, only entity origins and model numbers will be changed.
