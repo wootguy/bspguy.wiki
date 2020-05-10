@@ -1,5 +1,3 @@
-# Merging workflow
-
 Let's say you want to merge echoes14.bsp and echoes14b.bsp together. First, try merging without any special options.  
 
 `bspguy merge test.bsp -maps "echoes14, echoes14b"`
