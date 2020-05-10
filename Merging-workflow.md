@@ -133,3 +133,14 @@ clipnodes        28615 / 32767       87.3%
 Much better.
 
 That's all bspguy can help with for now. In the future I want to add commands for simplifying the clipnodes for a model, instead of deleting them entirely.  Sometimes you'll see a model that has tons of clipnodes, but only really needs a bounding box to work properly. In those cases you might be able to use a point entity for collision, but that can be a lot of work if the entity is movable.
+
+## Other limits
+
+Other limits you are likely to hit are `nodes`, `vertexes`, and `marksurfaces`. These all have the same culprit - too many polygons and/or complicated structures in the map. The only way to reduce these is to outright delete BSP models.  
+
+Sometimes, models are duplicated in the map and used all over the map (e.g. picard coins in kh). Duplicated models can be merged and used across multiple entities, but there are side effects to that. Decals and lighting will also be duplicated on each entity that uses that model, but that might be worth the reduction in vertexes/nodes/etc.
+
+bspguy can't help with any of this yet, but the plan is to add commands to:
+- Delete, merge, or replace BSP models.
+- Export a BSP model to MDL so you can use it as a point entity.
+- Merge adjacent faces to make use of the new face subdivision limit (this one might be impossible, not sure).
