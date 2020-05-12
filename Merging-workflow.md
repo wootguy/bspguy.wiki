@@ -50,7 +50,7 @@ The easiest way to reduce clipnodes is to try adding the `-nohull2` option while
 clipnodes        23121 / 32767       70.6%
 ...
 ```
-Problem solved! However, you shouldn't use this option for maps that have large monsters of func_pushables. If you do, collision will be broken for those entities.
+Problem solved! However, you shouldn't use this option for maps that have large monsters or func_pushables. If you do, collision will be broken for those entities.
 
 Let's say one of the maps being merged _did_ have large monsters, and the other didn't. In that case you can strip hull 2 from one of the maps before doing the merge, and still get a large reduction in clipnodes.  
 ```
@@ -153,7 +153,7 @@ That's all bspguy can help with for now. In the future I want to add commands fo
 
 # Other limits
 
-Other limits you are likely to hit are `nodes`, `vertexes`, and `marksurfaces`. These all have the same culprit - too many polygons and/or complicated structures in the map. The only way to reduce these is to outright delete BSP models.  
+Other limits you are likely to hit are `nodes`, `vertexes`, and `marksurfaces`. These all have the same culprit - too many polygons and/or complicated structures in the map.
 
 Sometimes, models are duplicated in the map and used all over the map (e.g. picard coins in kh). Duplicated models can be merged and used across multiple entities, but there are side effects to that. Decals and lighting will also be duplicated on each entity that uses that model, but that might be worth the reduction in vertexes/nodes/etc.
 
@@ -172,7 +172,6 @@ By default, the input maps are assumed to be part of a series. Level changes and
 - Disable spawn points in all but the first map.
 - Replace trigger_changelevel with a trigger_relay and/or trigger_once
   - deletes spawn points and monsters in the current map
-    - 6 trigger_conditions check if the origin of each entity is inside bounding box of the map section. You might think the `$s_bspguy_map_source` key could have been used here, but that doesn't transfer to squadmaker monsters.
   - triggers new spawn points and respawns all players
 
 You'll almost surely need to do more ripenting before the maps work properly. For example, echoes has some spawn logic that relies on entities being in a specific position in the map. That doesn't work after the entire map is moved to a different position. So, you teleport to the void in some of those maps.
@@ -180,9 +179,10 @@ You'll almost surely need to do more ripenting before the maps work properly. Fo
 ## Testing
 To quickly test map transitions, trigger the level change entities directly in console:  
 `sv_cheats 1; trigger bspguy_setup_<mapname>`  
+These have to be triggered in the right order to work properly. You can't just trigger "bspguy_setup_map3" and skip map2 if you're in map1. You would have to trigger "bspguy_setup_map2" first, then "bspguy_setup_map3".
 
 ## Special targets
-The "bspguy_setup_" entities are triggered when the level transition is reached. Edit delays or add anything else you want there.
+The "bspguy_setup_" entities are triggered when the level transition is reached. Edit delays or add anything else you want there. 
 
 Special entities/targets found in the setup entities:
 - `bspguy_npcs_<nextmap>` = trigger squadmakers in the next map
