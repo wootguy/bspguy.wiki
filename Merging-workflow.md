@@ -214,7 +214,7 @@ If you know an entity can function properly without hull 0, then delete it with 
 ## Duplicate models
 Sometimes, models are duplicated and used all over the map (e.g. picard coins in keen halloween). Duplicate models can be deleted and the remaining model can be used in multiple entities. Be aware that decals and lighting will be duplicated on entities that use the same model, but that's probably a small price to pay for the reduction in vertexes/nodes/etc.
 
-Duplicate models can be manually deleted with the `delete` command. For example, if models `*1` and `*2` were duplicates, you could run `bspguy delete test.bsp -model 2` and then update the `model` key in the entities that used `*1`. You might also have to update the origin of the entity.
+Duplicate models can be deleted with the `delete` command. For example, if models `*1` and `*2` were duplicates, you could run `bspguy delete test.bsp -model 2` and then update the `model` key in the entities that used `*2`. You might also have to update the origin of the entity.
 
 # Ripenting
 By default, the input maps are assumed to be part of a series. Level changes and other things are updated so that the merged maps can be played one after another. These changes include:
