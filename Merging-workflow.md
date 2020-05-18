@@ -182,7 +182,7 @@ func_door                  toilet1                    *61            66     0.4%
 func_door_rotating         exit_door2                 *27            60     0.4%
 func_door_rotating         exit_door1                 *25            58     0.4%
 ```
-You'll find the `sci_cart` entities in a hallway. We can't just delete the clipnode hulls for these entities because players can interact with them, but these clipnode hulls are way more complicated than they need to be. You could replace the collision hulls in these models with a bounding box and no one would know the difference. So, that's just what we'll do.
+The `sci_cart` entities are found in a hallway, partially blocking the path. The clipnode hulls for these entities shouldn't be deleted because players can interact with them, but the hulls are way more complicated than they need to be. You could replace the collision hulls in these models with a simple box and no one would know the difference. So, that's just what we'll do.
 
 `bspguy simplify echoes01 -model 53`
 ```
