@@ -2,8 +2,12 @@
 - [First step](#first-step)  
 - [Clipnodes Reduction](#clipnodes-reduction)  
   - [Delete Hull 2](#delete-hull-2)
+  - [Optimize](#optimize)
   - [Unused Model Hulls](#unused-model-hulls)
+  - [Simplify Model Hulls](#simplify-model-hulls)
 - [Other limits](#other-limits)  
+  - [Hull 0](#hull-0)
+  - [Duplicate models](#duplicate-models)
 - [Ripenting](#ripenting)  
   - [Testing](#testing)
   - [Special Targets](#special-targets)
@@ -39,6 +43,10 @@ In this case, there were too many clipnodes in each map and they don't fit in th
 
 # Clipnodes reduction
 
+First, try adding the `-optimize` option. If that's not enough, then also add `-nohull2`. If that's still not enough, then see the [Unused Model Hulls](#unused-model-hulls) and [Simplify Model Hulls](#simplify-model-hulls) sections.
+
+If those options _were_ enough, but collision is broken for some things, then read on to understand why.
+
 ## Delete Hull 2
 The easiest way to reduce clipnodes is to try adding the `-nohull2` option while merging.  
 
@@ -50,7 +58,7 @@ The easiest way to reduce clipnodes is to try adding the `-nohull2` option while
 clipnodes        23121 / 32767       70.6%
 ...
 ```
-Problem solved! However, you shouldn't use this option for maps that have large monsters or func_pushables. If you do, collision will be broken for those entities.
+Problem solved! However, you usually shouldn't use this option for maps that have large monsters or large func_pushables. If you do, collision will be inaccurate for those entities.
 
 Let's say one of the maps being merged _did_ have large monsters, and the other didn't. In that case you can strip hull 2 from one of the maps before doing the merge, and still get a large reduction in clipnodes.  
 ```
@@ -65,6 +73,13 @@ clipnodes        28473 / 32767       86.9%
 ...
 ```
 Now let's say that _both_ maps have large monsters. Read the next section to see how to deal with that.
+
+## Optimize
+The `-optimize` flag conditionally deletes model hulls that appear to be unused. For example, some invisible entities like `trigger_once` don't always need hull 0 (used for rendering as well as collision), and some entities like `func_illusionary` don't need any clipnodes. `-optimize` will also delete hull 2 if there are no large monsters or pushables in the map.
+
+The drawback to using this command is that it's possible for entities to change state in such a way that the deleted hulls are needed later. For instance, if a `func_illusionary` model is used with `trigger_createentity` to create a `func_wall`, then the `func_wall` would have no collision because `-optimize` would have deleted all collision hulls for the `func_illusionary` model. Similarly, it's possible for the game to crash if `-optimize` deletes hull 0 for an invisible entity, and that entity is later made visible due to a script or some entity logic.
+
+If you use this option, you might also want to use the `-v` flag to see which models/entities had their hulls stripped. It might help debug problems with entity collision or crashing.
 
 ## Unused Model Hulls
 If you can't delete all of hull 2 (or if that's not enough) then you need to start selectively removing clipnodes from specific models in the map. The `info` command will tell you which models are worth considering.  
@@ -147,20 +162,59 @@ bspguy merge test.bsp -maps "echoes14_temp, echoes14b_temp"
 clipnodes        28615 / 32767       87.3%
 ...
 ```
-Much better.
+Much better. Note that the `-optimize` command would have deleted these hulls automatically because they're marked as non-solid, but manual work will be needed to delete hulls for things that are unreachable.
 
-That's all bspguy can help with for now. In the future I want to add commands for simplifying the clipnodes for a model, instead of deleting them entirely.  Sometimes you'll see a model that has tons of clipnodes, but only really needs a bounding box to work properly. In those cases you might be able to use a point entity for collision, but that can be a lot of work if the entity is movable.
+## Simplify model hulls
+In this scenario, you've found a model that uses up a lot of clipnodes, but you can't just delete its hulls because the entity needs collision to work properly. Your last available option now is to simplify the collision data for that model.
+
+Here are the models in echoes01.bsp sorted by clipnode usage:
+```
+       Classname                  Targetname          Model  Clipnodes   Usage
+-------------------------  -------------------------  -----  ----------  --------
+worldspawn                                            *0          11326    76.8%
+func_wall_toggle           sci_cart                   *53           199     1.3%
+func_wall_toggle           sci_cart                   *54           170     1.2%
+func_wall                  quake1_light1              *49           156     1.1%
+func_wall                                             *75           124     0.8%
+func_wall                  quake1_light2              *48            86     0.6%
+func_wall                  quake2_light2              *42            72     0.5%
+func_door                  toilet1                    *61            66     0.4%
+func_door_rotating         exit_door2                 *27            60     0.4%
+func_door_rotating         exit_door1                 *25            58     0.4%
+```
+You'll find the `sci_cart` entities in a hallway. We can't just delete the clipnode hulls for these entities because players can interact with them, but these clipnode hulls are way more complicated than they need to be. You could replace the collision hulls in these models with a bounding box and no one would know the difference. So, that's just what we'll do.
+
+`bspguy simplify echoes01 -model 53`
+```
+Simplifying HULL 1, 2, and 3 in model 53:
+    Deleted 43 planes
+    Deleted 181 clipnodes
+```
+Only 18 clipnodes were needed to create the bounding boxes (1 box per hull, 6 nodes per box), which is much less than whatever was there before. So, we saved 181 clipnodes with that one command, and the cart still functions as expected.
+
+Note: currently only axis-aligned bounding boxes are supported right now. This means that objects that are angled and/or not box-shaped won't work well with this.
 
 # Other limits
 
 Other limits you are likely to hit are `nodes`, `vertexes`, and `marksurfaces`. These all have the same culprit - too many polygons and/or complicated structures in the map.
 
-Sometimes, models are duplicated in the map and used all over the map (e.g. picard coins in kh). Duplicated models can be merged and used across multiple entities, but there are side effects to that. Decals and lighting will also be duplicated on each entity that uses that model, but that might be worth the reduction in vertexes/nodes/etc.
+## Hull 0
 
-bspguy can't help with any of this yet, but the plan is to add commands to:
-- Delete, merge, or replace BSP models.
-- Export a BSP model to MDL so you can use it as a point entity.
-- Merge adjacent faces to make use of the new face subdivision limit (this one might be impossible, not sure).
+Deleting hull 0 in a model reduces all types of data usage except clipnodes, but be warned, the game will crash if you delete hull 0 in these scenarios:
+- The entity is visible = game crash the first time you shoot
+- The entity is solid  = game crash when you stand on it
+
+The `-optimize` flag will automatically delete hull 0 for models that don't appear to need them, so try that first. If `-optimize` causes instability or collision problems, use the `-v` option with `-optimize` to get a list of all the models that had their hulls deleted. Then you can selectively delete hulls from the models in that list.
+
+An example of an entity that doesn't need hull 0 would be `func_tankcontrols`. This is because it's invisible and doesn't interact with point-sized entities or bullets. A more complex example would be `trigger_once`. While it's an invisible entity, it can be triggered by point-size entities if the "Everything else" flag is checked. If that flag is checked (or if that flag is ever added during gameplay), then deleting hull 0 might break the map.
+
+If you know an entity can function properly without hull 0, then delete it with the `noclip` command. For example, to delete hull 0 from model 1 in test.bsp:
+`bspguy noclip test.bsp -model 1 -hull 0`
+
+## Duplicate models
+Sometimes, models are duplicated and used all over the map (e.g. picard coins in keen halloween). Duplicate models can be deleted and the remaining model can be used in multiple entities. Be aware that decals and lighting will be duplicated on entities that use the same model, but that's probably a small price to pay for the reduction in vertexes/nodes/etc.
+
+Duplicate models can be manually deleted with the `delete` command. For example, if models `*1` and `*2` were duplicates, you could run `bspguy delete test.bsp -model 2` and then update the `model` key in the entities that used `*1`. You might also have to update the origin of the entity.
 
 # Ripenting
 By default, the input maps are assumed to be part of a series. Level changes and other things are updated so that the merged maps can be played one after another. These changes include:
