@@ -190,9 +190,7 @@ Simplifying HULL 1, 2, and 3 in model 53:
     Deleted 43 planes
     Deleted 181 clipnodes
 ```
-Only 18 clipnodes were needed to create the bounding boxes (1 box per hull, 6 nodes per box), which is much less than whatever was there before. So, we saved 181 clipnodes with that one command, and the cart still functions as expected.
-
-Note: currently only axis-aligned bounding boxes are supported right now. This means that objects that are angled and/or not box-shaped won't work well with this.
+Currently only axis-aligned bounding boxes are supported right now. This means that objects that are angled and/or not box-shaped won't work well with this.
 
 # Other limits
 
