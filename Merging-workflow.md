@@ -10,6 +10,7 @@
   - [Duplicate models](#duplicate-models)
 - [Map Script Setup](#map-script-setup)
   - [Special Targets](#special-targets)
+  - [Console Commands](#console-commands)
 
 # First step
 
@@ -263,3 +264,9 @@ The bspguy script creates 3 trigger_script entities. These control entity loadin
 You don't need to call these manually unless you're setting up [[seamless transitions]]. If you mix seamless transitions with the default ones, then you might want to call `bspguy_mapclean` manually for maps that were part of a seamless section.
 
 Repeat calls to mapload/mapclean/mapchange are ignored, if the same maps are requested.
+
+## Console Commands
+
+Type `bspguy` in console for debug commands.
+
+To quickly test each map section, use the `bspguy mapchange` command. In addition to skipping sections, this can also restart the current section or go back to previous ones.
