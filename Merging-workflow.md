@@ -217,7 +217,7 @@ Duplicate models can be deleted with the `delete` command. For example, if model
 # Map Script Setup
 Bspguy comes with map scripts that are required for playing merged maps. Install the bspguy scripts by extracting the `scripts` folder in the bspguy archive to `svencoop_addon`.
 
-When a map is merged, an `.ent` file is generated along with the merged map. The `.ent` file needs to be copied to `scripts/maps/bspguy/maps/`. The script uses that file to create/delete entities as new map sections are entered. Remember to copy that file again if you re-merge maps with different settings.
+When a map is merged, an `.ent` file is generated along with the merged map. The `.ent` file needs to be copied to `scripts/maps/bspguy/maps/`. The script uses that file to create/delete entities as new map sections are entered. This file needs to be regenerated whenever the map entities change. That can be done with with ripent: `ripent -export mapname`
 
 Lastly, add the following line to the map CFG for your merged map. This loads the map script.  
 `map_script bspguy/v1/map`
