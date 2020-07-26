@@ -8,8 +8,7 @@
 - [Other limits](#other-limits)  
   - [Hull 0](#hull-0)
   - [Duplicate models](#duplicate-models)
-- [Ripenting](#ripenting)  
-  - [Testing](#testing)
+- [Map Script Setup](#map-script-setup)
   - [Special Targets](#special-targets)
 
 # First step
@@ -214,33 +213,53 @@ Sometimes, models are duplicated and used all over the map (e.g. picard coins in
 
 Duplicate models can be deleted with the `delete` command. For example, if models `*1` and `*2` were duplicates, you could run `bspguy delete test.bsp -model 2` and then update the `model` key in the entities that used `*2`. You might also have to update the origin of the entity.
 
-# Ripenting
-By default, the input maps are assumed to be part of a series. Level changes and other things are updated so that the merged maps can be played one after another. These changes include:
-- Add a custom keyvalue to each entity (`$s_bspguy_map_source`) to indicate which map it came from.
-- Rename any entities that have the same name as an entity in a separate map.
-- Replace trigger_auto with trigger_relay
-- Replace monster_* with squadmaker to prevent too many monsters being active at once.
-  - will break certain monsters that have special keyvalues (apache, osprey, etc.)
-- Disable spawn points in all but the first map.
-- Replace trigger_changelevel with a trigger_relay and/or trigger_once
-  - deletes spawn points and monsters in the current map
-  - triggers new spawn points and respawns all players
+# Map Script Setup
+Bspguy comes with map scripts that are required for playing merged maps. Install the bspguy scripts by extracting the `scripts` folder in the bspguy archive to `svencoop_addon`.
 
-You'll almost surely need to do more ripenting before the maps work properly. For example, echoes has some spawn logic that relies on entities being in a specific position in the map. That doesn't work after the entire map is moved to a different position. So, you teleport to the void in some of those maps.
+When a map is merged, an `.ent` file is generated along with the merged map. The `.ent` file needs to be copied to `scripts/maps/bspguy/maps/`. The script uses that file to create/delete entities as new map sections are entered. Remember to copy that file again if you re-merge maps with different settings.
 
-## Testing
-To quickly test map transitions, trigger the level change entities directly in console:  
-`sv_cheats 1; trigger bspguy_setup_<mapname>`  
-These have to be triggered in the right order to work properly. You can't just trigger "bspguy_setup_map3" and skip map2 if you're in map1. You would have to trigger "bspguy_setup_map2" first, then "bspguy_setup_map3".
+Lastly, add the following line to the map CFG for your merged map. This loads the map script.  
+`map_script bspguy/v1/map`
 
-## Special targets
-The "bspguy_setup_" entities are triggered when the level transition is reached. Edit delays or add anything else you want there. 
+If your merged map already has its own map script, then you'll need to instead call the bspguy `MapInit`/`MapActivate` methods from within that script. For example, if your map uses the func_vehicle_custom script, then this is what the edited version should look like:
+```
+#include "func_vehicle_custom"
+#include "bspguy/v1/bspguy"
 
-Special entities/targets found in the setup entities:
-- `bspguy_npcs_<nextmap>` = trigger squadmakers in the next map
-- `bspguy_spawns_<nextmap>` = enable spawn points in the next map
-- `bspguy_autos_<nextmap>` = trigger whatever used to be a trigger_auto in the next map
-- `bspguy_respawn_everyone` = does just that
-- `bspguy_clean_<thismap>` = deletes spawns and monster_* entities in the map being transitioned from.
+void MapInit()
+{
+	VehicleMapInit( true, true );
+	bspguy::MapInit();
+}
 
-If this is too confusing or you'd rather do things your own way, then add the `-noripent` option when merging the maps. Then, only entity origins and model numbers will be changed.
+void MapActivate()
+{
+	bspguy::MapActivate();
+}
+```
+
+Note: the scripts are in versioned folders. `v1` is the latest version at the time of this writing. Use the latest version.
+
+If you really don't want to use map scripts, you can use the `-noscript` option with bspguy. Just be aware that maps with lots of ents may be laggy if you do this. There might also be more issues you'll have to fix with ripent (e.g. entities that had their classes changed to something less configurable).
+
+Some entities are always edited so that levels can be played one after another (e.g. `trigger_changelevel` -> `trigger_once`). If you want to do all the ripent changes yourself, then add the `-noripent` option as well. This will merge maps without touching any entity logic.
+
+## Special Targets
+
+The bspguy script creates 3 trigger_script entities. These control entity loading and cleanup
+- Target: `bspguy_mapchange`
+    - loads entities in the next map section
+        - The section name is read from a custom keyvalue in the !caller (`$s_bspguy_next_map`)
+    - respawns all players in the next level
+    - deletes entities in the current level
+        - The section name is read from a custom keyvalue in the !caller (`$s_bspguy_map_source`)
+- Target: `bspguy_mapload`
+    - loads entities in a map section.
+        - The section name is read from a custom keyvalue in the !caller (`$s_bspguy_next_map`)
+- Target: `bspguy_mapclean`
+    - deletes entities in a map section
+        - The section name is read from a custom keyvalue in the !caller (`$s_bspguy_map_source`)
+
+You don't need to call these manually unless you're setting up [[seamless transitions]]. If you mix seamless transitions with the default ones, then you might want to call `bspguy_mapclean` manually for maps that were part of a seamless section.
+
+Repeat calls to mapload/mapclean/mapchange are ignored, if the same maps are requested.
