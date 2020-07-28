@@ -107,6 +107,8 @@ At this point the teleports should be working. In my case, I get stuck on one of
 
 You might notice that the lighting changes a bit in the new section. If the faces are the same size in both sections then you can copy lightmaps from the first map to the second. That feature is WIP though so chances are it just looks worse if yo do that. Make a backup of the map before experimenting. There's no undo button yet!
 
+Lastly, Remember to add `mp_telefrag 0` to the map CFG or else players will be gibbed when teleporting on top of others.
+
 # Video Guide
 
 This might be easier to understand if you watch me do it.
