@@ -79,7 +79,7 @@ First, convert the triggers to relative teleports and link them to their destina
 1) Set the `Name` of the `info_teleport_destination` in of1a2 to something like `bspguy_tele_of1a2` (the `bspguy` prefix is mandatory).
 1) Set the `Target` of the `trigger_teleport` in of1a1 to `bspguy_tele_of1a2` (or whatever name you used).
 1) Set the `Target` of the `trigger_teleport` in of1a2 to `bspguy_tele_of1a1` (or whatever name you used).
-1) Set the `Teleport Cooldown Delay` of each `trigger_teleport` to `0.01` so multiple can teleport at the same time.
+1) Set the `Teleport Cooldown Delay` of each `trigger_teleport` to `0.01` so multiple players can teleport at the same time.
 
 Next, add a trigger to tell the bspguy map script to load the entities in the next level. Without this, the of1a2 section will be empty when you enter it.
 1) Select the `info_teleport_destination` in of1a2.
@@ -115,4 +115,4 @@ This might be easier to understand if you watch me do it.
 
 [![Video guide](https://img.youtube.com/vi/-2GPg4Z0PtY/0.jpg)](https://www.youtube.com/watch?v=-2GPg4Z0PtY)
 
-Note: Ignore the part where I check the "Fire on Enter" flags. I thought that caused the teleport to have no cooldown, but it doesn't. Set a low `Teleport Cooldown Delay` instead.
+Note: Ignore the part where I check the "Fire on Enter" flags. I thought that caused the teleport to have no cooldown, but it doesn't. Set the `Teleport Cooldown Delay` to 0.01 instead.
