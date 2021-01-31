@@ -27,7 +27,7 @@ The first step is to find where the level transitions are. Usually there will be
 In the `of1a1` section of the map, I have the trigger_once, so I'm going to repurpose that to be a teleport. If you didn't have an existing level-transition entity to use, you could create a new solid entity from the top menu bar (Create -> BSP Model). I want to use the existing entity because it's already sized to fit the hallway
 
 ## Align entity origins in each section
-This part may be tricky depending on the area shared between both maps. You want to find a corner or something you can align an entity with. The goal is mark identical spots in both maps. Alignment has to be done by eye, but grid snapping helps make this easier.
+This part may be tricky depending on the area shared between both maps. You want to find a corner or something you can align an entity with. The goal is to mark identical spots in both maps. Alignment has to be done by eye, but grid snapping helps make this easier.
 
 There are some boxes surrounding the trigger, so I'll scale the brush to touch those. These boxes will be my reference point in the next map as well. To scale the model:
 1) Open the Transformation widget (press `Ctrl+M`, or right click the entity and select `Transform`)
@@ -79,7 +79,7 @@ First, convert the triggers to relative teleports and link them to their destina
 1) Set the `Name` of the `info_teleport_destination` in of1a2 to something like `bspguy_tele_of1a2` (the `bspguy` prefix is mandatory).
 1) Set the `Target` of the `trigger_teleport` in of1a1 to `bspguy_tele_of1a2` (or whatever name you used).
 1) Set the `Target` of the `trigger_teleport` in of1a2 to `bspguy_tele_of1a1` (or whatever name you used).
-1) Set the `Teleport Cooldown Delay` of each `trigger_teleport` to `0.01` so multiple players can teleport at the same time.
+1) Set the `Teleport Cooldown Delay` of each `trigger_teleport` and `info_teleport_destination` to `0.01` so multiple players can teleport at the same time.
 
 Next, add a trigger to tell the bspguy map script to load the entities in the next level. Without this, the of1a2 section will be empty when you enter it.
 1) Select the `info_teleport_destination` in of1a2.
@@ -115,4 +115,4 @@ This might be easier to understand if you watch me do it.
 
 [![Video guide](https://img.youtube.com/vi/-2GPg4Z0PtY/0.jpg)](https://www.youtube.com/watch?v=-2GPg4Z0PtY)
 
-Note: Ignore the part where I check the "Fire on Enter" flags. I thought that caused the teleport to have no cooldown, but it doesn't. Set the `Teleport Cooldown Delay` to 0.01 instead.
+Note: Ignore the part where I check the "Fire on Enter" flags. I thought that caused the teleport to have no cooldown, but it doesn't. Instead, set the `Teleport Cooldown Delay` to 0.01 for each `trigger_teleport` and `info_teleport_destination` entity.
