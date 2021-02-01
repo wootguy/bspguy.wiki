@@ -17,7 +17,7 @@ Not all maps can/should have seamless transitions. Many maps in sven series spaw
 
 # Make a transition seamless
 In this example, I'm merging `of1a1` and `of1a2`. These maps are good candidates for seamless transitions because each map has an identical hallway where the level transition takes place. There aren't many monsters/entities in these maps so I'm not worried about lag either. I've merged the maps with the following command, and I'm opening the merged map in the 3D viewer.  
-`bspguy merge -maps "of1a1, of1a2`  
+`bspguy merge test -maps "of1a1, of1a2"`  
 
 ## Find the existing level transition
 The first step is to find where the level transitions are. Usually there will be a trigger_once at the end of a map, which triggers `bspguy_mapchange`, although that's not guaranteed.
