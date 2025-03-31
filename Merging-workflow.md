@@ -7,7 +7,7 @@
   - [Simplify Model Hulls](#simplify-model-hulls)
 - [Other limits](#other-limits)  
   - [Hull 0](#hull-0)
-  - [Duplicate models](#duplicate-models)
+  - [Models](#models)
 - [Map Script Setup](#map-script-setup)
   - [Special Targets](#special-targets)
   - [Console Commands](#console-commands)
@@ -82,37 +82,19 @@ The drawback to using this command is that it's possible for entities to change 
 If you use this option, you might also want to use the `-v` flag to see which models/entities had their hulls stripped. It might help debug problems with entity collision or crashing.
 
 ## Unused Model Hulls
-If you can't delete all of hull 2 (or if that's not enough) then you need to start selectively removing clipnodes from specific models in the map. The `info` command will tell you which models are worth considering.  
-`bspguy info echoes14 -limit clipnodes`  
-```
-       Classname                  Targetname          Model  Clipnodes   Usage
--------------------------  -------------------------  -----  ----------  --------
-worldspawn                                            *0          10733    66.0%
-func_rotating                                         *34           360     2.2%
-func_rotating                                         *22           359     2.2%
-func_rotating                                         *35           359     2.2%
-func_rotating                                         *38           359     2.2%
-func_rotating                                         *79           355     2.2%
-func_rotating                                         *10           346     2.1%
-func_rotating                                         *11           346     2.1%
-func_rotating                                         *24           346     2.1%
-func_wall                                             *62           206     1.3%
-```
-Nothing can be done about worldspawn, but those func_rotating entities look like good candidates. After opening the map in BSP Viewer you can see that those are the ceiling fans in the garage area.  
+If you can't delete all of hull 2 (or if that's not enough) then you need to start selectively removing clipnodes from specific models in the map. The `Map Limits` widget in the 3D editor will tell you which models are worth considering. Click `Widgets` -> `Map Limits`.  
 
-There's no way a large monster is going to be able to reach these fans normally, so let's delete hull 2 on these specific fan models, and try merging again.  
-(you might want to start using a script to run these commands)
+![image](https://github.com/user-attachments/assets/54a8f756-69b7-4e80-a848-012437ea1ca8)
+
+Nothing can be done about worldspawn, but those func_rotating entities look like good candidates. Double click them to focus the camera on each of them. These are the ceiling fans in the garage area.  
+
+![image](https://github.com/user-attachments/assets/0b51ad52-4948-46e0-b39d-b8b79d340451)
+
+There's no way a large monster is going to be able to reach these fans normally, so let's delete hull 2 on these specific fan models, and try merging again. Select them all with Ctrl, then right click any of them and select `Delete Hull` -> `Hull 2`.  
+
+![image](https://github.com/user-attachments/assets/399810ce-74f3-4975-a375-de1dc637904a)
 ```
-copy echoes14.bsp echoes14_temp.bsp
-bspguy noclip echoes14_temp -hull 2 -model 34
-bspguy noclip echoes14_temp -hull 2 -model 22
-bspguy noclip echoes14_temp -hull 2 -model 35
-bspguy noclip echoes14_temp -hull 2 -model 38
-bspguy noclip echoes14_temp -hull 2 -model 79
-bspguy noclip echoes14_temp -hull 2 -model 10
-bspguy noclip echoes14_temp -hull 2 -model 11
-bspguy noclip echoes14_temp -hull 2 -model 24
-bspguy merge test.bsp -maps "echoes14_temp, echoes14b"
+bspguy merge test.bsp -maps "echoes14, echoes14b"
 ```
 ```
  Data Type     Current / Max       Fullness
@@ -123,37 +105,22 @@ clipnodes        32653 / 32767       99.7%
 ```
 Just barely!
 
-Out of curiosity, let's check the other map:  
-`bspguy info echoes14b -limit clipnodes`
+Out of curiosity, let's check the other map. Open echoes14b in the editor.  
+
+![image](https://github.com/user-attachments/assets/64d58616-070e-4a37-9d39-61f996b7420b)
+
+These func_train entities are hogging tons of clipnodes! Aren't those just cinematic props you see outside a window?  
+
+![image](https://github.com/user-attachments/assets/fd7c17f7-12f3-4414-9db5-1c5826bf9a0b)
+
+If you check in-game, you'll see that not only are those entities unreachable, but they have collision disabled anyway. You can walk right through the `tonk` and all the other vehicles outside. Also, why does that func_illusionary have _any_ clipnodes? func_illusionary is supposed to be non-solid.
+
+It's safe to say we can delete _all_ the clipnode hulls for those entities. They're useless!  
+
+![image](https://github.com/user-attachments/assets/240b5525-fadf-4833-a425-645fa7f970b5)
+
 ```
-       Classname                  Targetname          Model  Clipnodes   Usage
--------------------------  -------------------------  -----  ----------  --------
-worldspawn                                            *0          11949    69.0%
-func_train                 jet1                       *39          1479     8.5%
-func_train                 jet2                       *17          1474     8.5%
-func_train                 tonk                       *42           971     5.6%
-func_illusionary           to_il                      *37           114     0.7%
-func_breakable                                        *25            69     0.4%
-func_conveyor                                         *20            69     0.4%
-func_conveyor                                         *21            69     0.4%
-func_breakable                                        *22            69     0.4%
-func_breakable                                        *23            69     0.4%
-```
-
-`jet1`, `jet2` and `tonk` are hogging tons of clipnodes! Aren't those just cinematic props you see outside the window?  
-
-If you check in-game, you'll see that not only are those entities unreachable, but they have collision disabled anyway. You can walk right through the `tonk` and all the other vehicles outside.
-
-Also, why does that func_illusionary have _any_ clipnodes? func_illusionary is supposed to be non-solid. I guess someone forgot to compile the map with `-clipeconomy`.  
-
-I think it's safe to say we can delete _all_ the clipnode hulls for those entities. They're useless!
-```
-copy echoes14b.bsp echoes14b_temp.bsp
-bspguy noclip echoes14b_temp -model 39
-bspguy noclip echoes14b_temp -model 17
-bspguy noclip echoes14b_temp -model 42
-bspguy noclip echoes14b_temp -model 37
-bspguy merge test.bsp -maps "echoes14_temp, echoes14b_temp"
+bspguy merge test.bsp -maps "echoes14, echoes14b"
 ```
 ```
  Data Type     Current / Max       Fullness
@@ -162,35 +129,28 @@ bspguy merge test.bsp -maps "echoes14_temp, echoes14b_temp"
 clipnodes        28615 / 32767       87.3%
 ...
 ```
-Much better. Note that the `-optimize` command would have deleted these hulls automatically because they're marked as non-solid, but manual work will be needed to delete hulls for things that are unreachable.
+Much better. Note that the `-optimize` command would have deleted these hulls automatically because they're marked as non-solid, but manual work will be needed to delete hulls for things that are solid and unreachable.
 
 ## Simplify model hulls
 In this scenario, you've found a model that uses up a lot of clipnodes, but you can't just delete its hulls because the entity needs collision to work properly. Your last available option now is to simplify the collision data for that model.
 
-Here are the models in echoes01.bsp sorted by clipnode usage:
-```
-       Classname                  Targetname          Model  Clipnodes   Usage
--------------------------  -------------------------  -----  ----------  --------
-worldspawn                                            *0          11326    76.8%
-func_wall_toggle           sci_cart                   *53           199     1.3%
-func_wall_toggle           sci_cart                   *54           170     1.2%
-func_wall                  quake1_light1              *49           156     1.1%
-func_wall                                             *75           124     0.8%
-func_wall                  quake1_light2              *48            86     0.6%
-func_wall                  quake2_light2              *42            72     0.5%
-func_door                  toilet1                    *61            66     0.4%
-func_door_rotating         exit_door2                 *27            60     0.4%
-func_door_rotating         exit_door1                 *25            58     0.4%
-```
-The `sci_cart` entities are found in a hallway, partially blocking the path. The clipnode hulls for these entities shouldn't be deleted because players can interact with them, but the hulls are way more complicated than they need to be. You could replace the collision hulls in these models with a simple box and no one would know the difference. So, that's just what we'll do.
+Here are the models in echoes01.bsp that use the most clipnodes:  
 
-`bspguy simplify echoes01 -model 53`
-```
-Simplifying HULL 1, 2, and 3 in model 53:
-    Deleted 43 planes
-    Deleted 181 clipnodes
-```
-Currently only axis-aligned bounding boxes are supported right now. This means that objects that are angled and/or not box-shaped won't work well with this.
+![image](https://github.com/user-attachments/assets/dfa80807-ce29-4559-91d1-168f75a6e9f9)
+
+The `func_wall_toggle` entities are found in a hallway, partially blocking the path. 
+
+![image](https://github.com/user-attachments/assets/7ee00ffe-1d33-4799-b3fa-30a34ed92c5b)
+
+The clipnode hulls for these entities shouldn't be deleted because players can interact with them, but the hulls are way more complicated than they need to be. On the right screenshot I've enabled `View` -> `Clipnodes` -> `Hull 1` to visualize clipnodes as a colored shell around the model.
+
+As you can see, the hulls are pretty much just a box but with some slight bulging and rounded edges. You could replace the collision hulls in these models with a simple box and no one would know the difference. So, that's just what we'll do.
+
+![image](https://github.com/user-attachments/assets/9c85d3d4-0c23-4b4e-a04f-1c15f4685a48)
+
+Simplifying replaces the clipnode hull with an axis-aligned bounding box. This means that objects that are angled and/or not box-shaped won't work well with this.
+
+![image](https://github.com/user-attachments/assets/3304c726-a4f4-4e36-b98f-79db0710aa21)
 
 # Other limits
 
@@ -206,16 +166,19 @@ The `-optimize` flag will automatically delete hull 0 for models that don't appe
 
 An example of an entity that doesn't need hull 0 would be `func_tankcontrols`. This is because it's invisible and doesn't interact with point-sized entities or bullets. A more complex example would be `trigger_once`. While it's an invisible entity, it can be triggered by point-size entities if the "Everything else" flag is checked. If that flag is checked (or if that flag is ever added during gameplay), then deleting hull 0 might break the map.
 
-If you know an entity can function properly without hull 0, then delete it with the `noclip` command. For example, to delete hull 0 from model 1 in test.bsp:
-`bspguy noclip test.bsp -model 1 -hull 0`
+If you know an entity can function properly without hull 0, then select it and click `Delete Hull` -> `Hull 0`. The hull displayed in the editor swill switch to one of the collision hulls after this.
 
-## Duplicate models
-Sometimes, models are duplicated and used all over the map (e.g. picard coins in keen halloween). Duplicate models can be deleted and the remaining model can be used in multiple entities. Be aware that decals and lighting will be duplicated on entities that use the same model, but that's probably a small price to pay for the reduction in vertexes/nodes/etc.
+![image](https://github.com/user-attachments/assets/64e5445c-d664-4616-9302-cb03416c876b)
 
-Duplicate models can be deleted with the `delete` command. For example, if models `*1` and `*2` were duplicates, you could run `bspguy delete test.bsp -model 2` and then update the `model` key in the entities that used `*2`. You might also have to update the origin of the entity.
+The "Shared Data" warning can be ignored because we're not touching any structures that could potentially be shared. This warning just prevents you from using some features in the Transformation widget.
+
+## Models
+BSP models are often duplicated and used all over the map (e.g. picard coins in keen halloween). Duplicate models can be deleted and the remaining model can be used in multiple entities. Be aware that decals and lighting will be duplicated on entities that use the same model, but that's probably a small price to pay for the reduction in vertexes/nodes/etc.
+
+Use the `Deduplicate models` option in the `Tools` menu to remove duplicate models. BSP data is not deleted until you use the `Clean` option. This is useful if you want to lower the model count without triggering a "Your map differs from the servers" error for players. Said differently, this is a ripent-safe option.
 
 # Map Script Setup
-Bspguy comes with map scripts that are required for playing merged maps. Install the bspguy scripts by extracting the `scripts` folder in the bspguy archive to `svencoop_addon`.
+Bspguy comes with map scripts that are required for playing maps merged without `-noscript`. Install the bspguy scripts by extracting the `scripts` folder in the bspguy archive to `svencoop_addon`.
 
 When a map is merged, an `.ent` file is generated along with the merged map. The `.ent` file needs to be copied to `scripts/maps/bspguy/maps/`. The script uses that file to create/delete entities as new map sections are entered. This file needs to be regenerated whenever the map entities change. That can be done with with ripent: `ripent -export mapname`
 
