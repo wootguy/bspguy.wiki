@@ -239,7 +239,7 @@ Here's what each side looks like after isolating with `Tools` -> `Delete BSP Dat
 
 It shouldn't be split exactly in the middle of the hallway because then you will see the void when approaching the teleport (which has yet to be placed). You want to keep some faces around the corners too. There are some duplicated floating parts that should be removed with the `Cull Box` tool, but this gives you the general idea.
 
-From here the process is the same as previous section. After you've merged the maps, place a relative teleport to connect the 2 halves. [Click here](https://github.com/wootguy/bspguy/wiki/Seamless-transitions) for a tutorial.
+From here the process is the same as previous section. After you've merged the maps, place a relative teleport to connect the 2 halves. [Click here](https://github.com/wootguy/bspguy/wiki/Seamless-transitions-in-merged-maps) for a tutorial.
 
 ## Update Your Mod
 
