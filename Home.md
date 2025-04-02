@@ -2,5 +2,5 @@ Welcome to the bspguy wiki!
 
 # Tutorials
 [[Merging workflow]]  
-[[Seamless transitions]]  
+[[Seamless Transitions in Merged Maps]]  
 [[Porting Sven Co‐op Maps to Half‐Life]]
