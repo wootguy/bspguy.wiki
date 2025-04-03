@@ -136,7 +136,7 @@ If the downscale option is greyed out, click the "Embedded" checkbox in the Face
 
 ## Scale Invisible Faces
 
-Select `Tools` -> `Scale Invisible Faces`. This will scale up textures on entities like trigger_once, which sometimes take up lightmap space despite being invisible (the aaatrigger texture was not used). There often aren't many of these so it doesn't reduce AllocBlocks much at all, bdut it's a one-click fix with no downsides.
+Select `Tools` -> `Scale Invisible Faces`. This will scale up textures on entities like trigger_once, which sometimes take up lightmap space despite being invisible (the aaatrigger texture was not used). There often aren't many of these so it doesn't reduce AllocBlocks much at all, but it's a one-click fix with no downsides.
 
 # Too Many Models
 
@@ -288,7 +288,7 @@ When recompiled with the default `lights.rad`, this vent becomes pitch black. To
 ![image](https://github.com/user-attachments/assets/95dc598b-71d5-4b4a-bf8e-c4a3c2eb03af)
 
 The color of this light is `208 0 0`. Add the following line in `lights.rad`:  
-`~spotred    255 0 0 1000`  
+`~spotred    208 0 0 1000`  
 The brightness value `1000` is just a guess. Add or remove zeros until the brightness matches the original map.
 
 ## RAD Settings
