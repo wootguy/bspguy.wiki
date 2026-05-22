@@ -4,6 +4,8 @@ The Sven Co-op engine is a slightly modified GoldSrc engine. The biggest differe
 
 This guide goes over the problems you'll face trying to run a modern Sven Co-op map in Half-Life, and the tools you have to solve them. Some of these tools also have use in map editing and merging.
 
+For problems related to entities and gameplay, see [this guide](https://github.com/wootguy/SevenKewp/wiki/Common-Porting-Problems).
+
 # Contents
 - [Textures Too Big](#textures-too-big)
 - [Bad Surface Extents](#bad-surface-extents)  
