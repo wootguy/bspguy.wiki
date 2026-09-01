@@ -60,15 +60,15 @@ See below for solutions.
 
 The easiest solution to fix this problem is to subdivide every invalid face. First set your `Engine` to `Half-Life`. Then, open `Tools` -> `Faces` -> `Fix Bad Surface Extents`. Enable `Subdivide` and set the Face Limit very high, then click `Apply Fixes`.
 
-<img width="499" height="231" alt="image" src="https://github.com/user-attachments/assets/28c3100a-dca9-4906-a60c-aaa6a21c89cb" />
+<img width="499" alt="image" src="https://github.com/user-attachments/assets/28c3100a-dca9-4906-a60c-aaa6a21c89cb" />
 
 This will instantly fix every bad face, but at a great cost. Polygon counts will be much higher than before, and BSP data counts will skyrocket. In-game performance will be worse or borderline unplayable, and you may exceed an engine limit.
 
-<img width="398" height="311" alt="image" src="https://github.com/user-attachments/assets/900d9fc7-8b0f-4c47-8683-5abec7c087e3" />
+<img width="398" alt="image" src="https://github.com/user-attachments/assets/900d9fc7-8b0f-4c47-8683-5abec7c087e3" />
 
 This is what happened when I tried to subdivide every bad face in crystal_mission_1b. I'm now at 194% the vertexes limit and the map cannot be saved anymore.
 
-<img width="528" height="272" alt="image" src="https://github.com/user-attachments/assets/62164823-2e18-4b6e-82d9-5b9d282fb99f" />
+<img width="528" alt="image" src="https://github.com/user-attachments/assets/62164823-2e18-4b6e-82d9-5b9d282fb99f" />
 
 Even if I switch to the `Sven Co-op` engine I can't save the map. No engine supports this many vertexes. Time to click `Undo` and try something else.
 
@@ -78,11 +78,11 @@ Here's an example where using the automatic Subdivide tool makes sense.
 
 On the left is the original map. On the right is after I subdivided the invalid faces. You can see there are significantly more polygons, but it's still only about 100 total in this area. That's nothing. Nobody is going to lag from that. If the wpoly count in-game is over 1000 then I will start to worry. To see the `wpoly` count, right click the FPS text in the top bar and enable `wpoly`.
 
-<img width="158" height="91" alt="image" src="https://github.com/user-attachments/assets/206261bf-496d-414e-a288-7eb9ab6c8130" />
+<img width="158" alt="image" src="https://github.com/user-attachments/assets/206261bf-496d-414e-a288-7eb9ab6c8130" />
 
 ## Downscale Textures
 
-<img width="493" height="223" alt="image" src="https://github.com/user-attachments/assets/da62b0c1-8431-49c1-ae97-5b442c9b4bda" />
+<img width="493" alt="image" src="https://github.com/user-attachments/assets/da62b0c1-8431-49c1-ae97-5b442c9b4bda" />
 
 This tool likely won't fix every bad face, but it can fix the vast majority of them. I most often start with this then selectively downscale and subdivide afterward.
 
@@ -104,7 +104,7 @@ There are a lot of HD textures like this that I think can be downscaled without 
 
 256x256 downscaling made this sign unreadable. Something like this will need to be downscaled individually. Click the texture dimensions to bring up the texture resize tool.
 
-<img width="1128" height="552" alt="image" src="https://github.com/user-attachments/assets/0ebccf59-8716-4ab4-9f9f-097da66d25a3" />
+<img width="1128" alt="image" src="https://github.com/user-attachments/assets/0ebccf59-8716-4ab4-9f9f-097da66d25a3" />
 
 Gaussian resampling looks much better than Nearest. The texture is now readable with some squinting. I clicked "Fix Bad Extents" to automatically size the texture to the largest it can be without bad extents.
 
@@ -116,7 +116,7 @@ Back to crystal_mission_1b. These are the number of "bad surface extents" faces 
 
 None of these completely solve the problem, but 224 and 112 greatly reduce it without sacrificing much quality. Open the `Extents` tab in the `Map Limits` widget to find the textures which have the most bad faces.
 
-<img width="397" height="308" alt="image" src="https://github.com/user-attachments/assets/f52cb9b3-c3c4-48a3-89c7-c5cde240f744" />
+<img width="397" alt="image" src="https://github.com/user-attachments/assets/f52cb9b3-c3c4-48a3-89c7-c5cde240f744" />
 
 The list is sorted by the subdivisions needed to fix all faces using the texture. You want to minimize this to keep wpoly down. If resizing doesn't drop this number to 0, but to around 100 or so, then I will often take the subdivide performance hit instead of downscaling any further. For textures like "black" which are a solid color, just `Scale until valid` those faces because 1000x scale will look the same as 1x.
 
@@ -126,7 +126,7 @@ To summarize, downscale textures until the number of bad faces is manageable, th
 
 ## Scale All Faces
 
-<img width="492" height="218" alt="image" src="https://github.com/user-attachments/assets/54f868b6-401d-4b8a-8365-20e9268cea90" />
+<img width="492" alt="image" src="https://github.com/user-attachments/assets/54f868b6-401d-4b8a-8365-20e9268cea90" />
 
 This is a lazy "just fix it" solution that usually ruins the map. All invalid faces will have their textures scaled up. Unlike subdividing, this does not increase poly counts nor cause overflows. The downside to this method is misalignment and lower apparent texture quality. An example:
 
@@ -173,19 +173,19 @@ Select `Tools` -> `Faces` -> `AllocBlock Reduction`. This will scale up textures
 ## Bake Lightmaps
 Each face can have up to 4 lightmaps. The first layer is always allocated, but you can delete the other 3 to reduce AllocBlock.
 
-<img width="1280" height="478" alt="image" src="https://github.com/user-attachments/assets/a3a33d93-9d1e-4bce-bd06-96895983cce5" />
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/a3a33d93-9d1e-4bce-bd06-96895983cce5" />
 
 In this map (c1a0), there is a red light that turns on when the alarm is activated. You can toggle this lightmap layer in the `View` menu. Each layer is linked to a light entity by its style number. You can see that number in the `Lightmaps` tab of the `Face Editor` when selecting one of the red tinted faces.
 
-<img width="1280" height="478" alt="image" src="https://github.com/user-attachments/assets/3ddcd5cf-8996-47c9-a956-57ed059b678d" />  
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/3ddcd5cf-8996-47c9-a956-57ed059b678d" />  
 
 On the left, you can see the style number of this face's 2nd lightmap layer is 32. On the right are the keyvalues of the red light in this room. The light's `style` keyvalue is set to 32. So, this light controls the `Style 32` lightmap for the selected face.
 
-<img width="1280" height="478" alt="image" src="https://github.com/user-attachments/assets/1aaa4639-c6c0-4895-90c3-c435ec493cae" />  
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/1aaa4639-c6c0-4895-90c3-c435ec493cae" />  
 
 Selecting all `Style 32` faces will show you how many faces are affected by this light. In this case, the entire room and some of the hallway is affected. It's a lot, but not enough for 1 AllocBlock.
 
-<img width="1280" height="478" alt="image" src="https://github.com/user-attachments/assets/e573745a-0340-4d6e-9275-d5b60bf3ee7f" />  
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/e573745a-0340-4d6e-9275-d5b60bf3ee7f" />  
 
 Baking lightmaps for this style will combine them into the 1st lightmap layer. The light will lose its ability to toggle/flicker/fade/etc. in exchange for reduced AllocBlock. If you want the red light to be permanently off instead of on, then choose `Delete` instead of `Bake`.
 
@@ -193,7 +193,7 @@ Baking lightmaps for this style will combine them into the 1st lightmap layer. T
 
 Light styles are sometimes wasted on entities that are full-bright or invisible.
 
-<img width="1280" height="478" alt="image" src="https://github.com/user-attachments/assets/02c41574-a7ce-4410-82b0-3e5e348308e1" />
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/02c41574-a7ce-4410-82b0-3e5e348308e1" />
 
 This trigger entity has a lightmap for the toggled light in this room. A waste of space because the entity is invisible. Select `BSP Model` -> `Strip Light Styles` to delete those extra lightmaps. The `AllocbBock Reduction` tool would have handled this entity automatically, but there may be cases where it doesn't know that an entity is invisible.
 
@@ -224,7 +224,7 @@ The right image is after I've deduplicated models. The glowing whiteboard was us
 
 In most cases I skip using this tool and deduplicate models manually using the entity context menus. Too often the lightmaps are messed up, and it isn't able to capture everything that can be deduped.
 
-<img width="766" height="349" alt="image" src="https://github.com/user-attachments/assets/c10176bc-8131-4b77-86c4-e6538468c717" />
+<img width="766" alt="image" src="https://github.com/user-attachments/assets/c10176bc-8131-4b77-86c4-e6538468c717" />
 
 Things like this are pretty common. A light fixture copy-pasted all over the map. The automatic tool may miss these if they get subdivided slightly differently by the BSP compiler, or if they have tiny texture shifts that don't matter.
 
@@ -242,38 +242,38 @@ These func_illusionary entities were all tied together to avoid overflowing the 
 
 To merge models, select some entities then choose the `BSP Model -> Merge` context option.
 
-<img width="1119" height="402" alt="image" src="https://github.com/user-attachments/assets/00cab4d3-142c-47a4-aaf2-5adde7e16be2" />
+<img width="1119" alt="image" src="https://github.com/user-attachments/assets/00cab4d3-142c-47a4-aaf2-5adde7e16be2" />
 
 This will replace the selected entities with a new one that uses the merged model. Often times you'll see this warning when the entities are close together.
 
-<img width="360" height="173" alt="image" src="https://github.com/user-attachments/assets/03b18e94-f3f7-4136-99e2-1020dabb26e9" />
+<img width="360" alt="image" src="https://github.com/user-attachments/assets/03b18e94-f3f7-4136-99e2-1020dabb26e9" />
 
 Whether or not this is safe depends on what you're merging. Check out the clipnodes for what I'm trying to merge.
 
-<img width="589" height="306" alt="image" src="https://github.com/user-attachments/assets/8478e232-7f66-4556-9336-fdb79326a44c" />
+<img width="589" alt="image" src="https://github.com/user-attachments/assets/8478e232-7f66-4556-9336-fdb79326a44c" />
 
 They're simple boxes that overlap each other a bit. To know if this is a safe merge, you need to understand how the merger works. It's job is to find a set of 3D planes that can separate each of the entities from each other. Each entity must be completely on one side of the separating plane. To separate these rails, a plane needs to be placed between them. That means the ends of these hulls will be chopped off in the final model.
 
-<img width="616" height="261" alt="image" src="https://github.com/user-attachments/assets/70920f64-272c-4f0d-95d9-d40daefcdde6" />
+<img width="616" alt="image" src="https://github.com/user-attachments/assets/70920f64-272c-4f0d-95d9-d40daefcdde6" />
 
 In this case that's fine, the resulting hulls look no different than before the merge. The overlapping section wasn't needed and the overall collision box is unchanged. Here's an example of what wouldn't work.
 
-<img width="799" height="428" alt="image" src="https://github.com/user-attachments/assets/c19d9d4e-e2eb-4e6d-8e2b-e0a3c45e2367" />
+<img width="799" alt="image" src="https://github.com/user-attachments/assets/c19d9d4e-e2eb-4e6d-8e2b-e0a3c45e2367" />
 
 They're still overlapping like before, except that one rail is shifted out of alignment. This creates a new collidable surface that must not be chopped off or else collision will be broken. Here's what happens when I try to merge them anyway.
 
-<img width="1212" height="458" alt="image" src="https://github.com/user-attachments/assets/c91ae3b1-20fb-4bbc-b003-7d9283dfa2c3" />
+<img width="1212" alt="image" src="https://github.com/user-attachments/assets/c91ae3b1-20fb-4bbc-b003-7d9283dfa2c3" />
 
 It looks mostly correct, but you can see how the separating plane chopped these hulls across the length of the rails. The result is that the hulls are now too small on one side, so you will clip into it a bit if you run against them in-game.
 
 It's not always easy to predict if the hulls will be broken after merging. What I usually do is turn on HULL 3 clipnode visibility and then just don't merge anything that overlaps. If you hide the worldspawn entity then you can clearly see everything that can be merged.
 
-<img width="697" height="387" alt="image" src="https://github.com/user-attachments/assets/1bdd50c9-62f9-48d4-8598-363c21a79049" />
+<img width="697" alt="image" src="https://github.com/user-attachments/assets/1bdd50c9-62f9-48d4-8598-363c21a79049" />
 
 Not just anything can be merged though. Only func_illusionary and func_wall are totally safe. I start with func_illusionary because it doesn't use clipnodes and so I can ignore every "Confirm Merge" warning without a second thought. This is made easy by hiding every entity that isn't a func_illusionary. To do that, invert the filter for func_illusionary in the Entity Report widget, then press Ctrl+A to select all, then select `Hide`.
 
-<img width="343" height="432" alt="image" src="https://github.com/user-attachments/assets/9441a57a-6af1-41cb-8263-86eedbd0f243" />
-<img width="658" height="389" alt="image" src="https://github.com/user-attachments/assets/04b7dc5c-de47-4d54-9d4b-352624b4b320" />
+<img width="343" alt="image" src="https://github.com/user-attachments/assets/9441a57a-6af1-41cb-8263-86eedbd0f243" />
+<img width="658" alt="image" src="https://github.com/user-attachments/assets/04b7dc5c-de47-4d54-9d4b-352624b4b320" />
 
 Now get busy. You might have to merge a few hundred of these to get the model count down far enough. Try not to create merged models that are too big. After a certain size, they become visible everywhere in the map and reduce performance.
 
@@ -283,18 +283,18 @@ Don't worry about `trigger_` entities if you're porting a map for Half-Life Co-o
 
 If you see a cluster of func_wall entities that just barely overlap, merge them in multiple groups so you don't break collision.
 
-<img width="650" height="200" alt="image" src="https://github.com/user-attachments/assets/ed380041-df5d-44ab-a62b-a5b9165675c0" />
+<img width="650" alt="image" src="https://github.com/user-attachments/assets/ed380041-df5d-44ab-a62b-a5b9165675c0" />
 
 Something like that. Then you don't have to think or inspect the hulls to see if they're broken. No time to think when you have 500 models to merge.
 
 *an hour passes...*
 
-<img width="515" height="344" alt="image" src="https://github.com/user-attachments/assets/1e7707eb-fd25-448d-b95e-93877c25af85" />
+<img width="515" alt="image" src="https://github.com/user-attachments/assets/1e7707eb-fd25-448d-b95e-93877c25af85" />
 
 Suddenly you notice this poor model you butchered some time ago. You try to undo, but the history doesn't go back far enough. Don't worry, you can recover the original models with BSP model copy tool. Open the original unedited map and copy the models, then paste over the one you broke.
 
-<img width="495" height="296" alt="image" src="https://github.com/user-attachments/assets/4c0a318a-4724-4cc0-80c9-4392235b743f" />
-<img width="484" height="199" alt="image" src="https://github.com/user-attachments/assets/9efe823a-a378-481d-9751-7a82d8c9a42c" />
+<img width="495" alt="image" src="https://github.com/user-attachments/assets/4c0a318a-4724-4cc0-80c9-4392235b743f" />
+<img width="484" alt="image" src="https://github.com/user-attachments/assets/9efe823a-a378-481d-9751-7a82d8c9a42c" />
 
 This tool can transfer models between bspguy windows. No need to start over.
 
@@ -313,7 +313,7 @@ This is a one-click fix that reduces world leaf count by about 30%. The only dra
 In my observation, the massive reduction in leaf count balances that out. Iterating thousands of fewer leaves saves time comparable to drawing a hundred or so polygons. More testing is needed to confirm that, but my FPS increased on crossedpaths1 in the polygon heavy areas.
 
 If you're curious, you can open the Leaf Graph widget to see which leaves were merged. This graph is probably only useful for programmers but it also helps with understanding how BSP trees work. Leaves selected in the 3D view will light up here. In the 3D view, merged leaves appear as multiple convex volumes which can't be selected individually.  
-<img width="1026" height="564" alt="image" src="https://github.com/user-attachments/assets/abb6e374-18c4-42ec-adc3-bb5489eea8d4" />  
+<img width="1026" alt="image" src="https://github.com/user-attachments/assets/abb6e374-18c4-42ec-adc3-bb5489eea8d4" />  
 Grey = Node  
 Green = Empty leaf  
 Red = Solid leaf  
@@ -330,60 +330,60 @@ This reduces world leaf count, but has these drawbacks:
 
 Best used in unreachable areas, or nooks and crannies where players are unlikely to shoot. Here's an example of when to use it.
 
-<img width="623" height="567" alt="image" src="https://github.com/user-attachments/assets/18e6981d-78b3-47cf-b6d7-712dcdbec4e2" />
+<img width="623" alt="image" src="https://github.com/user-attachments/assets/18e6981d-78b3-47cf-b6d7-712dcdbec4e2" />
 
 These light fixtures are world brushes, not entities. They are rounded and complex, and so take up a ton of leaf slots. To convert these to a func_illusionary, you first need to isolate the leaves which mark the faces on these lights.
 
 First, select each unique texture on these lights. You only need one face selected per texture. The bulbs in each of these lights aren't connected, so you need to select a face on each bulb, too. Then you can use `Select connected texture` to select the rest of the light.
 
-<img width="1063" height="635" alt="image" src="https://github.com/user-attachments/assets/0fe38c58-4d82-47f0-bbdf-7a37c1f231ff" />  
-<img width="729" height="664" alt="image" src="https://github.com/user-attachments/assets/dfef2e99-7607-4cec-be95-0f9efa88c5f3" />
+<img width="1063" alt="image" src="https://github.com/user-attachments/assets/0fe38c58-4d82-47f0-bbdf-7a37c1f231ff" />  
+<img width="729" alt="image" src="https://github.com/user-attachments/assets/dfef2e99-7607-4cec-be95-0f9efa88c5f3" />
 
 With all faces on the lights selected, you can now select the leaves linked to these faces with `Select -> leaves`
 
-<img width="1035" height="603" alt="image" src="https://github.com/user-attachments/assets/484e51dd-cbc9-484e-b160-712f89870227" />  
-<img width="1278" height="808" alt="image" src="https://github.com/user-attachments/assets/fea34a2d-ef66-4601-97f0-ea14247afb32" />
+<img width="1035" alt="image" src="https://github.com/user-attachments/assets/484e51dd-cbc9-484e-b160-712f89870227" />  
+<img width="1278" alt="image" src="https://github.com/user-attachments/assets/fea34a2d-ef66-4601-97f0-ea14247afb32" />
 
 These are all the leaves that mark the faces you selected. They also mark some other nearby faces because leaves define a convex 3D area of faces, not any single face or flat plane of faces. If you go back to face selection mode you'll see clearly which other faces were marked.
 
-<img width="983" height="707" alt="image" src="https://github.com/user-attachments/assets/568c6a78-04a7-4547-9c0f-2bda0520095e" />
+<img width="983" alt="image" src="https://github.com/user-attachments/assets/568c6a78-04a7-4547-9c0f-2bda0520095e" />
 
 It's an awkward set of faces but they are small enough that it won't create a giant model that's visible everywhere in the map (something you should be careful of). Go ahead and convert the selected leaves to a model.
 
-<img width="707" height="415" alt="image" src="https://github.com/user-attachments/assets/e16a9846-eb01-413f-b95c-643635280f10" />  
-<img width="1189" height="684" alt="image" src="https://github.com/user-attachments/assets/b759e7e4-5072-4640-9fcf-e7241d9627ff" />
+<img width="707" alt="image" src="https://github.com/user-attachments/assets/e16a9846-eb01-413f-b95c-643635280f10" />  
+<img width="1189" alt="image" src="https://github.com/user-attachments/assets/b759e7e4-5072-4640-9fcf-e7241d9627ff" />
 
 This reduced the world leaf count by nearly 200.
 
 Here's an example of when not to use this tool.
 
-<img width="787" height="434" alt="image" src="https://github.com/user-attachments/assets/16ccd2ed-12dd-4ddc-b2eb-159364acd64a" />
+<img width="787" alt="image" src="https://github.com/user-attachments/assets/16ccd2ed-12dd-4ddc-b2eb-159364acd64a" />
 
 This table was created as a func_detail. I can tell because it's touching the floor without splitting the faces it touches. Seems like the perfect candidate to convert to an entity model, right? That's what I would be doing if I had the RMF.
 
 First get the table selected. You can take a shortcut by hiding the floor, selecting a single face on the table, then doing `Select connected`.
 
-<img width="620" height="405" alt="image" src="https://github.com/user-attachments/assets/e5533cd5-8bdd-4d35-b1e7-a79c10c9c938" />  
-<img width="647" height="378" alt="image" src="https://github.com/user-attachments/assets/7eb07911-9a96-481d-8077-da9291863e29" />  
-<img width="424" height="251" alt="image" src="https://github.com/user-attachments/assets/a9c9129d-9d1e-4f06-a663-42fa5c3cc598" />  
+<img width="620" alt="image" src="https://github.com/user-attachments/assets/e5533cd5-8bdd-4d35-b1e7-a79c10c9c938" />  
+<img width="647" alt="image" src="https://github.com/user-attachments/assets/7eb07911-9a96-481d-8077-da9291863e29" />  
+<img width="424" alt="image" src="https://github.com/user-attachments/assets/a9c9129d-9d1e-4f06-a663-42fa5c3cc598" />  
 
 Now try selecting the leaves for these faces.
 
-<img width="690" height="356" alt="image" src="https://github.com/user-attachments/assets/15a68b43-1afc-47e1-9042-52107901ef1f" />  
-<img width="1049" height="662" alt="image" src="https://github.com/user-attachments/assets/2cd77836-2a44-4c75-a79a-672519cd4e47" />
+<img width="690" alt="image" src="https://github.com/user-attachments/assets/15a68b43-1afc-47e1-9042-52107901ef1f" />  
+<img width="1049" alt="image" src="https://github.com/user-attachments/assets/2cd77836-2a44-4c75-a79a-672519cd4e47" />
 
 Half the room is now selected. Not good. This will probably be visible from too many areas. Also, having decals broken on the floor and walls will be noticeable as players are likely to shoot here. 
 
 One more thing we can try. A strict leaf selection. That will select leaves that mark the selected faces only, nothing more. Some faces may be deselected to accomplish this. Follow the same process as before, except select `Leaves (strict)` instead of `Leaves`.
 
-<img width="750" height="371" alt="image" src="https://github.com/user-attachments/assets/8a1bd152-1a58-47bf-b482-7b7f6c136369" />  
-<img width="729" height="559" alt="image" src="https://github.com/user-attachments/assets/a2d8ceb1-e2ba-4bc0-bab5-853d992d3370" />
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/8a1bd152-1a58-47bf-b482-7b7f6c136369" />  
+<img width="729" alt="image" src="https://github.com/user-attachments/assets/a2d8ceb1-e2ba-4bc0-bab5-853d992d3370" />
 
 6 leaves. Why bother. It looked like this would be the perfect candidate but the tool is better used elsewhere. In general, the tool works best in tight spaces like a tunnel or manhole. Think of the leaf selector as an explosion. It wants to splatter your selection all over the nearby walls and floors. If your selection is in a tight space, like the ladder below, then that explosion doesn't go very far.
 
-<img width="874" height="575" alt="image" src="https://github.com/user-attachments/assets/2456e80a-7479-474e-a186-767585d1db64" />
+<img width="874" alt="image" src="https://github.com/user-attachments/assets/2456e80a-7479-474e-a186-767585d1db64" />
 
-<img width="815" height="512" alt="image" src="https://github.com/user-attachments/assets/0bc9f003-b06c-4c32-804c-06e259a54522" />
+<img width="815" alt="image" src="https://github.com/user-attachments/assets/0bc9f003-b06c-4c32-804c-06e259a54522" />
 
 And that's what the leaf selection ended up with. Converting that to a model saved 185 world leaves.
 
@@ -493,7 +493,7 @@ Some options are unique to vluzacn's compile tools ([VHLT](https://developer.val
 
 If map got darker or pitch-black in some areas after recompilation, that likely means the map is missing custom texture light definitions. Here's a map (bmsl) that uses custom texture lights:
 
-<img width="1280" height="478" alt="image" src="https://github.com/user-attachments/assets/5156f483-6c81-423a-9c16-2bb41da8484b" />
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/5156f483-6c81-423a-9c16-2bb41da8484b" />
 
 When recompiled with the default `lights.rad`, this red vent becomes pitch black. See below for fixes.
 
@@ -501,7 +501,7 @@ When recompiled with the default `lights.rad`, this red vent becomes pitch black
 
 This tool knows the default texlight values used in many maps, and can find custom texlights by analyzing lightmaps.
 
-<img width="1280" height="478" alt="image" src="https://github.com/user-attachments/assets/12e7b328-83ce-4a0e-b418-2ee26cb54afe" />
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/12e7b328-83ce-4a0e-b418-2ee26cb54afe" />
 
 `Add default` will check if the map uses texlights defined in the `lights.rad` file shipped with Hammer. If there are matches, the light values should be correct.
 
@@ -509,7 +509,7 @@ This tool knows the default texlight values used in many maps, and can find cust
 
 `Add Custom` is similar to `Add default`. The difference is you need to supply a `lights.rad` file of your own. When I'm porting a map series, I'll write every custom texlight I encounter into a file so I don't have to figure them out again in the next map. Clicking `Add custom` after `Estimate` will overwrite the estimated values with your own.
 
-<img width="1280" height="478" alt="image" src="https://github.com/user-attachments/assets/c4fb3fbb-5339-4995-a831-1f46a4a9775f" />
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/c4fb3fbb-5339-4995-a831-1f46a4a9775f" />
 
 In the above image, I tried two methods to find texlights for this map. On the left, I used `Add default`. It found a lot of lights, but not the `~SPOTRED` texlight used in this vent. In the right image, I used `Estimate`. That was able to find the `~SPOTRED` texlight, but I'll need to tweak the `8000` brightness to match the original map. If you need to use multiple options, use `Estimate` first. `Add default` or `Add custom` will overwrite the bad brightness values from `Estimate`
 
@@ -533,7 +533,7 @@ If `Estimate` isn't able to find a texlight, you'll have to define it yourself.
 1. Switch to the `Lightmaps` tab to see the lightmap colors.
 1. Take a screenshot and use the eyedropper tool in paint.net or something to get an RGB value for the light.
 
-<img width="1348" height="580" alt="image" src="https://github.com/user-attachments/assets/9132d231-8dd4-4b09-a619-5c6dbfbd0307" />
+<img width="1348" alt="image" src="https://github.com/user-attachments/assets/9132d231-8dd4-4b09-a619-5c6dbfbd0307" />
 
 The color of this light is `188 15 19`, so add the following line to `lights.rad` or the `RAD Preparation` tool:  
 `~spotred    188 15 19 1000`  
