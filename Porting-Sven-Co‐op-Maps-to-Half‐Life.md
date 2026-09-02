@@ -171,7 +171,7 @@ If the downscale option is greyed out, click the "Embedded" checkbox in the Face
 Select `Tools` -> `Faces` -> `AllocBlock Reduction`. This will scale up textures on entities like trigger_once, which sometimes take up lightmap space despite being invisible. Extra light styles on invisible and full-bright entities will also be stripped. There often aren't many of these so it doesn't reduce AllocBlocks much at all, but it's a one-click fix with no downsides.
 
 ## Bake Lightmaps
-Each face can have up to 4 lightmaps. The first layer is always allocated, but you can delete the other 3 to reduce AllocBlock.
+Each face can have up to 4 lightmaps. The first layer is always allocated, but you can delete the other 3 to reduce AllocBlock. If you bake or delete an entire style of lightmaps, then you also reduce the lightstyle count.
 
 <img width="1280" alt="image" src="https://github.com/user-attachments/assets/a3a33d93-9d1e-4bce-bd06-96895983cce5" />
 
@@ -187,7 +187,7 @@ Selecting all `Style 32` faces will show you how many faces are affected by this
 
 <img width="1280" alt="image" src="https://github.com/user-attachments/assets/e573745a-0340-4d6e-9275-d5b60bf3ee7f" />  
 
-Baking lightmaps for this style will combine them into the 1st lightmap layer. The light will lose its ability to toggle/flicker/fade/etc. in exchange for reduced AllocBlock. If you want the red light to be permanently off instead of on, then choose `Delete` instead of `Bake`.
+Baking lightmaps for this style will combine them into the 1st lightmap layer. The light will lose its ability to toggle/flicker/fade/etc. in exchange for reduced AllocBlock and lightstyle count. If you want the red light to be permanently off instead of on, then choose `Delete` instead of `Bake`.
 
 ## Strip Light Styles
 
