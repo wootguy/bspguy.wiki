@@ -427,16 +427,19 @@ Follow these steps for each enclosed area:
 
 ### Merge the isolated areas back together
 
-Merging multiple maps together is fastest using the CLI. You could use the `File` -> `Merge` option too but it can only merge 2 maps at a time (as of v5) and may not pack as tightly.
+Select `File` -> `Merge Multiple`. I named each of the 4 areas of mogul `a.bsp`, `b.bsp`, `c.bsp`, and `d.bsp`, so that's what I'll select in the file picker.
 
-I named each of the 4 areas of mogul `a.bsp`, `b.bsp`, `c.bsp`, and `d.bsp`. The command I ran to merge them is:  
-`bspguy merge mogul_hl -maps "a,b,c,d" -hl -noscript -noripent`
-
-`-hl` was added for the smaller world size of `+/-4096`. `-noscript -noripent` were added because I don't want bspguy to treat these BSPs as separate maps and try to adjust entity logic. It's the same map just split into pieces. Here's the result:
+<img width="427" alt="image" src="https://github.com/user-attachments/assets/c9f16cdf-c80d-4cbb-8556-3e65799ea00f" />
 
 ![image](https://github.com/user-attachments/assets/6e6fa3a0-2071-484d-8245-6f88c02f36c4)
 
 A perfect fit.
+
+You'll be asked to arrange the maps yourself if the tool can't figure out how to make everything fit. The map packer is simple and can't pack as tightly as a human can.
+
+<img width="800" alt="ezgif com-optimize(3)" src="https://github.com/user-attachments/assets/91d16ee2-12ac-49b1-8129-525831235267" />
+
+(bad example above... the maps should be inside the green cube)
 
 ## Split and Merge (Advanced)
 
