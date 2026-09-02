@@ -469,6 +469,13 @@ There's no way I'm trying to split this one up. It doesn't use much vertical spa
 
 Supporting larger maps in a Half-Life mod isn't difficult but it is a big job and requires a custom client. After you increase the limits of origins in `delta.lst` you need to replace all of the default NetworkMessage effects with custom ones that can use larger values for world coordinates (things like `SVC_SOUND` and `SVC_TEMPENTITY`).
 
+[Half-Life Co-op](https://github.com/wootguy/SevenKewp) can handle large maps, but there are drawbacks for players who haven't installed the custom client:
+- Combat effects look strange.
+- Temporary effects and decals disappear rapidly in areas with lots of action. Things like blood effects may disappear before touching the floor.
+- High network usage.
+- Player sprays don't work.
+
+So, I try to make maps fit inside the grid when possible. 
 
 # Broken Ladders
 
