@@ -181,11 +181,9 @@ In this map (c1a0), there is a red light that turns on when the alarm is activat
 
 On the left, you can see the style number of this face's 2nd lightmap layer is 32. On the right are the keyvalues of the red light in this room. The light's `style` keyvalue is set to 32. So, this light controls the `Style 32` lightmap for the selected face.
 
-<img width="1280" alt="image" src="https://github.com/user-attachments/assets/1aaa4639-c6c0-4895-90c3-c435ec493cae" />  
+<img width="800" alt="ezgif com-optimize(7)" src="https://github.com/user-attachments/assets/c2ce852d-b552-42e9-b499-e1419288945f" />
 
 Selecting all `Style 32` faces will show you how many faces are affected by this light. In this case, the entire room and some of the hallway is affected. It's a lot, but not enough for 1 AllocBlock.
-
-<img width="1280" alt="image" src="https://github.com/user-attachments/assets/e573745a-0340-4d6e-9275-d5b60bf3ee7f" />  
 
 Baking lightmaps for this style will combine them into the 1st lightmap layer. The light will lose its ability to toggle/flicker/fade/etc. in exchange for reduced AllocBlock and lightstyle count. If you want the red light to be permanently off instead of on, then choose `Delete` instead of `Bake`.
 
