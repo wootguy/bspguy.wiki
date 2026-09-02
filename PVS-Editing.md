@@ -1,4 +1,4 @@
-# 3D Skyboxe
+# 3D Skybox
 
 When a leaf is made visible everywhere in the map, the entities inside it are always rendered by clients. This is useful for making things like 3D skyboxes. It's the same idea as an [info_overview_point](https://twhl.info/wiki/page/info_overview_point) in reverse mode.
 
