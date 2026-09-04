@@ -6,7 +6,7 @@ When a leaf is made visible everywhere in the map, the entities inside it are al
 1. Use the box selection tool to select every leaf in the map, right click, then `Apply PVS` -> `Add`.
 1. Verify by clicking on any leaf then selecting `Select PVS`. This will highlight all other leaves that are visible to the selected leaf.
 
-<img width="800" height="577" alt="ezgif com-optimize(5)" src="https://github.com/user-attachments/assets/7b7e4e36-4fe3-466f-b42a-76156146a387" />
+<img width="800" alt="ezgif com-optimize(5)" src="https://github.com/user-attachments/assets/7b7e4e36-4fe3-466f-b42a-76156146a387" />
 
 # Overview Point
 
@@ -16,7 +16,7 @@ An overview point is a leaf which can see every other leaf in the map. All entit
 1. Select the leaf(s) you want to convert to an overview point, then `Apply PVS` -> `Replace`.
 1. Verify by clicking on the overview leaf then selecting `Select PVS`. This will highlight all other leaves that are visible to the selected leaf.
 
-<img width="800" height="577" alt="ezgif com-optimize(6)" src="https://github.com/user-attachments/assets/ec458f3b-0442-4935-a085-56b0910c689a" />
+<img width="800" alt="ezgif com-optimize(6)" src="https://github.com/user-attachments/assets/ec458f3b-0442-4935-a085-56b0910c689a" />
 
 # VIS Recompilation
 
