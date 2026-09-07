@@ -1,3 +1,7 @@
+PVS stands for Potentially Visible Set. It is the set of leaves that any given leaf can see. The player will render all polygons and entities in the leaves marked by their current PVS. By editing a leaf's PVS, you can make more/less of the map visible to the player from that leaf.
+
+A leaf is a convex volume in the map that the player can move around in, defined by the planes in its BSP tree branch. These are visualized in the 3D view as white transparent regions you can click in `Leaf selection mode`. In the `Leaf Graph` widget, leaves are what terminate a branch in the BSP and are colored green (empty) or red (solid).
+
 # 3D Skybox
 
 When a leaf is made visible everywhere in the map, the entities inside it are always rendered by clients. This is useful for making things like 3D skyboxes. It's the same idea as an [info_overview_point](https://twhl.info/wiki/page/info_overview_point) in reverse mode.
