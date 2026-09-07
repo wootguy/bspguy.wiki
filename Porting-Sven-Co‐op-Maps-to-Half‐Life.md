@@ -499,7 +499,7 @@ Some options are unique to vluzacn's compile tools ([VHLT](https://developer.val
 
 ### Missing Texture Lights
 
-If map got darker or pitch-black in some areas after recompilation, that likely means the map is missing custom texture light definitions. Here's a map (bmsl) that uses custom texture lights:
+If the map got darker or pitch-black in some areas after recompilation, that likely means the map is missing custom texture light definitions. Here's a map (bmsl) that uses custom texture lights:
 
 <img width="1280" alt="image" src="https://github.com/user-attachments/assets/5156f483-6c81-423a-9c16-2bb41da8484b" />
 
@@ -553,12 +553,12 @@ Now that you understand how to solve all these problems in depth. Here's a workf
 
 1. [Move the world](#move-worldspawn) or [split+merge](#split-and-merge-basic) if it doesn't fit in the +/-4k box.
 1. `Tools` -> `Textures` -> `Downscale Invalid`
-1. `Tools` -> `Scale Invisible Faces`
-1. `Tools` -> `Zero Entity Origins`
-1. `Tools` -> `Deduplicate Models`
-1. `Tools` -> `Fix Bad Extents` -> `Downscale 256x256`
-1. `Tools` -> `Fix Bad Extents` -> `Subdivide`
-1. `Tools` -> `RAD Preparation` -> `Estimate` -> `Prepare`
+1. `Tools` -> `Faces` -> `AllocBlock Reduction`
+1. `Tools` -> `Models` -> `Zero Entity Origins`
+1. `Tools` -> `Models` -> `Deduplicate Models`
+1. `Tools` -> `Faces` -> `Fix Bad Extents` -> `Downscale 256x256`
+1. `Tools` -> `Faces` -> `Fix Bad Extents` -> `Subdivide`
+1. `Tools` -> `RAD Preparation` -> `Estimate` -> `Add Default` -> `Prepare`
 1. `hlrad.exe -estimate -nobleedfix -bounce 3 -extra mapname.bsp`
 1. Test
 
