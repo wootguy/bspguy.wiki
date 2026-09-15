@@ -33,3 +33,5 @@ The VIS compiler requires a [Portal file](https://developer.valvesoftware.com/wi
 `hlvis.exe -full mapname.bsp`
 
 I've tested this with VHLT and ZHLT. VHLT compiled successfully and was able to fix the missing face in the above example (c2a2b1). ZHLT fails with `MAX_PORTALS_ON_LEAF` or `too many points`.
+
+In some cases there will still be missing faces. If those faces are attached to leaves, then you can select those leaves and add them to the PVS of the nearby leaves manually. New tools are needed to attach faces to leaves if they weren't before. The `Convert to Model` feature can be used in the meantime but is a bad solution.
