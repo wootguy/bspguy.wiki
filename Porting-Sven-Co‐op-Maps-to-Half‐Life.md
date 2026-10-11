@@ -301,7 +301,7 @@ When you test the map in Half-Life Co-op, look for this log message when the map
 The important bit is the `cl models` count. This is the client-side model count and must be under 510. If not, some entities will be invisible. The `sv models` count is server-side and is allowed to be much higher (8192 by default).
 
 # Too Many World Leaves
-A [bug in the engine](https://github.com/ValveSoftware/halflife/issues/3843#issuecomment-2814383140) is causing crashes in maps that have too many world leaves. This limits the world model to 8192 leaves in Half-Life. Few maps are detailed enough to exceed this limit, but when it does happen, the game crashes with no error message. Worse, it's an inconsistent crash that may only affect Windows/Linux/steam_legacy clients, but not all of them at once. The 32768 leaf limit shown in the map limits widget applies to entity leaves only. Leaves used by entities don't matter because they aren't used for visibility tests. 
+Half-Life has a much lower worldleaves limit compared to Sven Co-op (8192 vs 65536). Exceeding this limit [crashes the client inconsistently](https://github.com/ValveSoftware/halflife/issues/3843#issuecomment-2814383140). The 32768 leaf limit shown in the map limits widget is valid but applies to entity leaves only. Leaves used by entities don't matter because they aren't used for visibility tests. 
 
 Below are tools to reduce world leaves in maps that have too many.
 
